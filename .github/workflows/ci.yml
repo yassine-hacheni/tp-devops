@@ -50,25 +50,25 @@ jobs:
           path: coverage.xml
           if-no-files-found: ignore
 
-  # deploy:
-  #   name: Déploiement conditionnel (production)
-  #   needs: test # ne déploie que si les tests ont réussi
-  #   if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-  #   runs-on: ubuntu-latest
-  #   environment:
-  #     name: production # protections définies dans Settings > Environments (approbation manuelle, etc.)
+  deploy:
+    name: Déploiement conditionnel (production)
+    needs: test # ne déploie que si les tests ont réussi
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: production # protections définies dans Settings > Environments (approbation manuelle, etc.)
 
-  #   steps:
-  #     - name: Checkout du code
-  #       uses: actions/checkout@v4
+    steps:
+      - name: Checkout du code
+        uses: actions/checkout@v4
 
-  #     # ---- Adapter ce bloc à votre cible de déploiement réelle ----
-  #     # Les secrets (clés, tokens) sont dans Settings > Secrets and variables > Actions
-  #     # ou dans l'environnement "production", JAMAIS dans le dépôt.
-  #     - name: Déployer
-  #       env:
-  #         APP_VERSION: ${{ github.sha }}
-  #         # DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
-  #       run: |
-  #         echo "Déploiement de la version $APP_VERSION sur production..."
-  #         echo "TODO : remplacer par la commande de déploiement réelle"
+      # ---- Adapter ce bloc à votre cible de déploiement réelle ----
+      # Les secrets (clés, tokens) sont dans Settings > Secrets and variables > Actions
+      # ou dans l'environnement "production", JAMAIS dans le dépôt.
+      - name: Déployer
+        env:
+          APP_VERSION: ${{ github.sha }}
+          # DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+        run: |
+          echo "Déploiement de la version $APP_VERSION sur production..."
+          echo "TODO : remplacer par la commande de déploiement réelle"
